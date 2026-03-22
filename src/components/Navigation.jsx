@@ -15,6 +15,7 @@ const NavItems = [
 
 export default function Navigation() {
   const profile = useUserStore((state) => state.profile);
+  const navigate = useNavigate();
 
   if (!profile) return null;
 
@@ -51,10 +52,10 @@ export default function Navigation() {
         </nav>
 
         <div className="mt-auto pt-6 px-6">
-           <NavLink to="/settings" className="flex items-center gap-4 py-3 text-[#64748B] hover:text-[#1E293B] font-semibold text-[15px] transition-colors">
+           <div onClick={() => navigate('/setup')} className="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200 cursor-pointer hover:bg-slate-100 transition-colors">
               <Settings size={20} />
               <span>Settings</span>
-           </NavLink>
+           </div>
         </div>
       </div>
       

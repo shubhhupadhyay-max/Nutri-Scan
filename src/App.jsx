@@ -7,9 +7,12 @@ import ProductAnalysis from './pages/ProductAnalysis';
 import Navigation from './components/Navigation';
 import { useUserStore } from './store/userStore';
 
-// Future pages
-const ChatView = () => <div className="p-8 pb-32">AI Chatbot Engine Loading...</div>;
-const CityMap = () => <div className="p-8 pb-32">Smart City Data Visualization...</div>;
+import ChatView from './pages/ChatView';
+import CityMap from './pages/CityMap';
+import DailyTracker from './pages/DailyTracker';
+import Alternatives from './pages/Alternatives';
+import MyHealth from './pages/MyHealth';
+import Insights from './pages/Insights';
 
 const ProtectedRoute = ({ children }) => {
   const profile = useUserStore((state) => state.profile);
@@ -42,6 +45,10 @@ function App() {
           {/* New Expanded Features */}
           <Route path="/chat" element={<ProtectedRoute><ChatView /></ProtectedRoute>} />
           <Route path="/city" element={<ProtectedRoute><CityMap /></ProtectedRoute>} />
+          <Route path="/tracker" element={<ProtectedRoute><DailyTracker /></ProtectedRoute>} />
+          <Route path="/alternatives" element={<ProtectedRoute><Alternatives /></ProtectedRoute>} />
+          <Route path="/health" element={<ProtectedRoute><MyHealth /></ProtectedRoute>} />
+          <Route path="/insights" element={<ProtectedRoute><Insights /></ProtectedRoute>} />
         </Routes>
       </div>
     </BrowserRouter>
